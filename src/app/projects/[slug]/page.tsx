@@ -25,7 +25,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><ArrowLeft size={15} /> Back to projects</Link>
     <header className="mt-10 border-b border-border/70 pb-9">
       <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">Project overview</p>
-      {project.status && <span className="mt-3 inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/5 px-3 py-1 text-xs font-medium text-blue-700 dark:text-blue-300">{project.status}</span>}
+      <div className="mt-3 flex flex-wrap gap-2">{project.category && <span className="inline-flex items-center rounded-full border border-border/70 px-3 py-1 text-xs text-muted-foreground">{project.category}</span>}{project.status && <span className="inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/5 px-3 py-1 text-xs font-medium text-blue-700 dark:text-blue-300">{project.status}</span>}</div>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">{project.description}</p>
       <div className="mt-6 flex flex-wrap gap-3">

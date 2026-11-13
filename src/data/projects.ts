@@ -3,6 +3,7 @@ export type PortfolioProject = {
   title: string;
   description: string;
   technologies: string[];
+  category?: string;
   sourceUrl?: string;
   sourceUrlPlaceholder?: string;
   liveUrl?: string;
@@ -62,11 +63,16 @@ export const PROJECTS: PortfolioProject[] = [
   {
     slug: "codelens",
     title: "CodeLens",
-    description: "CodeLens is an upcoming project currently under development. Project features, implementation details, and technical documentation will be added as development progresses.",
-    technologies: [],
-    sourceUrlPlaceholder: "GitHub URL pending",
-    placeholder: true,
-    status: "In Progress",
+    description: "CodeLens is a modern, full-stack AI code reviewer built with Next.js 14, TypeScript, and Groq Cloud API running open-weights Llama 3.3 70B. Paste or upload any source code file to automatically detect bugs, security vulnerabilities, performance bottlenecks, and code quality issues. Review actionable suggestions and inspect a full refactored rewrite in a side-by-side Monaco diff view.",
+    technologies: ["Next.js 14", "TypeScript", "Groq Cloud API", "Llama 3.3 70B", "Monaco Editor"],
+    category: "AI/ML",
+    sourceUrl: "https://github.com/Meyyarivu/code_lens",
+    status: "Completed",
+    overview: "A full-stack AI code reviewer for analyzing source code and presenting suggested refactors.",
+    problem: "Reviewing code for bugs, security vulnerabilities, performance bottlenecks, and code quality issues can require careful manual inspection.",
+    solution: "CodeLens uses Groq Cloud API with Llama 3.3 70B to review pasted or uploaded source code, return actionable suggestions, and present a refactored rewrite in a side-by-side Monaco diff view.",
+    workflow: ["Paste code or upload a source code file", "Run automated code review", "Inspect detected issues and actionable suggestions", "Compare the refactored rewrite in a side-by-side Monaco diff"],
+    features: ["Detect bugs", "Identify security vulnerabilities", "Find performance bottlenecks", "Review code quality issues", "Provide actionable suggestions", "Compare a full refactored rewrite in a side-by-side Monaco diff view"],
   },
 ];
 
