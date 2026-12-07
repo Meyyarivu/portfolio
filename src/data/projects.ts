@@ -7,6 +7,7 @@ export type PortfolioProject = {
   sourceUrl?: string;
   sourceUrlPlaceholder?: string;
   liveUrl?: string;
+  liveLabel?: string;
   image?: string;
   placeholder?: boolean;
   status?: string;
@@ -15,6 +16,7 @@ export type PortfolioProject = {
   solution?: string;
   workflow?: string[];
   features?: string[];
+  contributions?: string[];
   learnings?: string;
 };
 
@@ -73,6 +75,23 @@ export const PROJECTS: PortfolioProject[] = [
     solution: "CodeLens uses Groq Cloud API with Llama 3.3 70B to review pasted or uploaded source code, return actionable suggestions, and present a refactored rewrite in a side-by-side Monaco diff view.",
     workflow: ["Paste code or upload a source code file", "Run automated code review", "Inspect detected issues and actionable suggestions", "Compare the refactored rewrite in a side-by-side Monaco diff"],
     features: ["Detect bugs", "Identify security vulnerabilities", "Find performance bottlenecks", "Review code quality issues", "Provide actionable suggestions", "Compare a full refactored rewrite in a side-by-side Monaco diff view"],
+  },
+  {
+    slug: "naazhi",
+    title: "Naazhi – AI-Powered Intelligent Assistant",
+    description: "Naazhi is an AI-powered application built to provide intelligent conversations through LLM integration, secure authentication, persistent chat history, and scalable backend infrastructure.",
+    technologies: ["Next.js", "TypeScript", "Groq LLM API", "PostgreSQL", "ChromaDB", "Multilingual E5 Embeddings", "Redis", "Better Auth", "Azure"],
+    category: "AI/ML Engineering | Full-Stack Development",
+    liveUrl: "https://naazhi.app",
+    liveLabel: "Live Project",
+    contributions: [
+      "Integrated Groq LLM for AI-powered conversations.",
+      "Implemented authentication and user-specific data access.",
+      "Developed persistent chat history using PostgreSQL.",
+      "Worked on ChromaDB vector database infrastructure.",
+      "Explored multilingual semantic search using E5 embeddings.",
+      "Developed API architecture for multiple client applications.",
+    ],
   },
 ];
 

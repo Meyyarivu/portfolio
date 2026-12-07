@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
       <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground">{project.description}</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Live Demo <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{project.liveLabel ?? "Live Demo"} <ArrowUpRight size={15} aria-hidden="true" /></a>}
         {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>}
         {project.sourceUrlPlaceholder && <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 text-sm text-muted-foreground"><Github size={15} aria-hidden="true" /> {project.sourceUrlPlaceholder}</span>}
       </div>
@@ -42,6 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {project.problem && <DetailSection title="Problem"><p>{project.problem}</p></DetailSection>}
       {project.solution && <DetailSection title="Solution"><p>{project.solution}</p></DetailSection>}
       {project.workflow && <DetailSection title="Architecture & workflow"><ol className="list-inside list-decimal space-y-2">{project.workflow.map((step) => <li key={step}>{step}</li>)}</ol></DetailSection>}
+      {project.contributions && <DetailSection title="Key contributions"><ul className="grid gap-3 sm:grid-cols-2">{project.contributions.map((item) => <li key={item} className="glass-panel rounded-2xl p-4 text-sm leading-6">{item}</li>)}</ul></DetailSection>}
       {project.features && <DetailSection title="Key features"><ul className="list-inside list-disc space-y-2">{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></DetailSection>}
       {project.technologies.length > 0 && <DetailSection title="Technologies"><div className="flex flex-wrap gap-2">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-border/70 bg-background/60 px-3 py-1.5 text-xs">{technology}</span>)}</div></DetailSection>}
       {project.learnings && <DetailSection title="Challenges & learnings"><p>{project.learnings}</p></DetailSection>}
