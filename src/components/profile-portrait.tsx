@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 
-export function ProfilePortrait() {
+export function ProfilePortrait({ className }: { className?: string } = {}) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -12,7 +12,7 @@ export function ProfilePortrait() {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       whileHover={prefersReducedMotion ? undefined : { y: -2, scale: 1.04 }}
       transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: "easeOut" }}
-      className="relative z-10 ml-auto mb-5 size-[60px] md:absolute md:right-12 md:top-12 md:mb-0"
+      className={className ?? "relative z-10 ml-auto mb-5 size-[60px] md:absolute md:right-12 md:top-12 md:mb-0"}
     >
       <div className="size-full rounded-full border border-border/80 bg-background/80 p-[3px] shadow-md shadow-slate-950/10 backdrop-blur-xl dark:bg-white/5 dark:shadow-black/20">
         <div className="relative size-full overflow-hidden rounded-full bg-muted">

@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import "./globals.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { LabCursor } from "@/components/lab/lab-cursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -72,6 +73,7 @@ export default function RootLayout({
               {children}
             </div>
             <Navbar />
+            <LabCursor />
           </TooltipProvider>
         </ThemeProvider>
       </body>

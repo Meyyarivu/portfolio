@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
@@ -36,6 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     </header>
 
     {project.image && <img src={project.image} alt={`${project.title} screenshot`} className="mt-8 w-full rounded-3xl border border-border object-cover" />}
+    {project.gallery && <div className="mt-8 grid gap-3 sm:grid-cols-2">{project.gallery.map((shot, index) => <div key={shot.src} className={`relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-muted ${index === 0 ? "sm:col-span-2" : ""}`}><Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 640px) 100vw, 768px" className="object-cover object-top" priority={index === 0} /></div>)}</div>}
 
     {!project.placeholder && <div className="grid gap-10 py-9">
       {project.overview && <DetailSection title="Overview"><p>{project.overview}</p></DetailSection>}

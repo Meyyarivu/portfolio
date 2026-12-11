@@ -9,6 +9,8 @@ export type PortfolioProject = {
   liveUrl?: string;
   liveLabel?: string;
   image?: string;
+  /** Real screenshots of the project, used by the gallery's image transitions. */
+  gallery?: { src: string; alt: string }[];
   placeholder?: boolean;
   status?: string;
   overview?: string;
@@ -93,7 +95,52 @@ export const PROJECTS: PortfolioProject[] = [
       "Developed API architecture for multiple client applications.",
     ],
   },
+  {
+    slug: "rag-study-assistant",
+    title: "AI-Powered RAG Study Assistant",
+    description: "StudyMate AI is a retrieval-augmented generation (RAG) study assistant built with Python and Streamlit. It turns uploaded PDF material into a searchable knowledge space for grounded questions, summaries, quizzes, and study notes, with citations back to the source pages.",
+    technologies: ["Python", "Streamlit", "pypdf", "Sentence Transformers", "ChromaDB", "Groq API", "Llama 3.3 70B", "pytest"],
+    category: "AI/ML",
+    sourceUrl: "https://github.com/Meyyarivu/AI-Powered-RAG-Study-Assistant",
+    liveUrl: "https://studymate-ai-8aufgte8bk7hfgrtnxzses.streamlit.app/",
+    gallery: [
+      { src: "/projects/studymate/home.png", alt: "StudyMate AI home interface with PDF upload and knowledge-base controls" },
+      { src: "/projects/studymate/ask-anything.png", alt: "StudyMate AI answering a question from uploaded documents with numbered citations" },
+      { src: "/projects/studymate/summary.png", alt: "StudyMate AI document summary with the selected summary length" },
+      { src: "/projects/studymate/quiz.png", alt: "StudyMate AI practice quiz generated from uploaded documents" },
+    ],
+    overview: "StudyMate AI helps students work with long lecture notes, chapters, and handouts by organizing uploaded PDFs in a semantic vector database and retrieving relevant passages before asking an LLM to respond.",
+    problem: "Finding one important detail in long study material takes time, preparing notes manually is repetitive, and revision periods are often limited.",
+    solution: "The app extracts text page by page, splits it into overlapping chunks, embeds each chunk with Sentence Transformers, and stores it in ChromaDB. Questions are embedded and matched with the most relevant chunks, and Groq receives only that retrieved context to generate answers with numbered citations.",
+    workflow: ["Upload one or more PDFs", "Extract text page by page with pypdf, keeping filenames and page numbers", "Split pages into overlapping chunks", "Embed chunks with sentence-transformers/all-MiniLM-L6-v2", "Store embeddings, text, and metadata in ChromaDB", "Retrieve the most relevant chunks for a question", "Generate a grounded answer with Groq (llama-3.3-70b-versatile) and cite the source pages"],
+    features: ["Multi-PDF upload and processing", "Semantic search across documents", "Grounded answers with filename and page citations", "Simple, Detailed, and Exam Notes answer styles", "Summaries, practice quizzes, and downloadable study notes", "Automated backend tests with pytest"],
+  },
+  {
+    slug: "ai-resume-analyzer",
+    title: "AI Resume Analyzer",
+    description: "ATS Pulse compares a resume with a target job description. It extracts PDF text on the server, requests role-specific feedback from a configured Groq model, and displays the returned scores, keyword gaps, strengths, and suggestions. Scores are estimates and do not predict an employer's decision.",
+    technologies: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Groq API", "unpdf", "Magic UI"],
+    category: "AI/ML | Full-Stack",
+    sourceUrl: "https://github.com/Meyyarivu/ai-resume-analyser",
+    liveUrl: "https://ai-resume-analyser-lilac-seven.vercel.app",
+    overview: "ATS Pulse is an AI resume analysis tool that helps job seekers see how a resume lines up with a specific job description.",
+    problem: "Job seekers often can't tell which skills and keywords a job description expects, or how well their resume communicates them.",
+    solution: "The resume PDF is validated and its text extracted on the server with unpdf. The text and job description are sent to a configured Groq model with the resume isolated from instructions, and the structured response is shown as a dashboard. The app does not fabricate results when a key is missing or the response is invalid.",
+    workflow: ["Upload a text-based resume PDF and paste a job description", "Validate the PDF signature and extract text on the server", "Send the resume and job description to the configured Groq model", "Display returned scores, keyword gaps, strengths, and suggested rewrites"],
+    features: ["Server-side PDF extraction with signature validation and scanned-document detection", "Scores across impact, formatting, keyword optimization, and seniority alignment", "Matched and missing keywords grouped by priority", "Before-and-after bullet rewrite suggestions", "Professional summary optimizer", "Markdown and PDF report export", "Server-only API key and prompt-injection isolation"],
+  },
 ];
+
+/** Order used by the interactive gallery on the home page. Projects not listed follow in data order. */
+export const FEATURED_ORDER = ["codelens", "ai-resume-analyzer", "rag-study-assistant", "naazhi"];
+
+export function getFeaturedProjects() {
+  const rank = (slug: string) => {
+    const index = FEATURED_ORDER.indexOf(slug);
+    return index === -1 ? FEATURED_ORDER.length : index;
+  };
+  return [...PROJECTS].sort((a, b) => rank(a.slug) - rank(b.slug));
+}
 
 export function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug);

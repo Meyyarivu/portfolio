@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, UserRound, Layers3 } from "lucide-react";
+import { Github, Linkedin, Mail, UserRound, Layers3, Cpu, FlaskConical } from "lucide-react";
 
 export const PROFILE = {
   name: "Meyyarivu",
@@ -34,7 +34,9 @@ export const DATA = {
   skills: SKILL_GROUPS.flatMap((group) => group.skills.map((name) => ({ name }))),
   navbar: [
     { href: "/#about", label: "About", icon: UserRound },
+    { href: "/#skills", label: "Skills", icon: Cpu },
     { href: "/#projects", label: "Projects", icon: Layers3 },
+    { href: "/#lab", label: "Lab", icon: FlaskConical },
     { href: "/#contact", label: "Contact", icon: Mail },
   ],
   contact: {
